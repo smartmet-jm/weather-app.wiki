@@ -1,4 +1,4 @@
-> This page describes how Weather -page works and what are its configuration differences to FMI version
+> This page describes Weather -page functionality and configuration differences to FMI version
 
 ## User interface
 UI has the following differences: 
