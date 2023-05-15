@@ -1,1 +1,1 @@
-TODO
+> This page describes Map -view functionality and configuration differences to FMI version
