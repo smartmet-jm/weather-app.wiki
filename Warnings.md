@@ -46,6 +46,72 @@ Legend panel opens from info-button and slides open from bottom of the screen. P
 are configured in configuration. Only icons of warnings which are included in the CAP-message are listed. Warning icon description listings show icon and 
 its localized description and these listings are configured in configuration file.
 
+## Parsing CAP-data and viewing it on UI
+### Parsing
+Parse all mandatory and some optional fields from CAP-messages.
+
+Other parsing rules:
+
+| Parameter             | Action                                                                  |
+|-----------------------|-------------------------------------------------------------------------|
+| Alert.Status          | Parse messages with code value: Actual                                  |
+| Alert.MsgType         | Ignore message with code value: Ack, Error                              |
+| Alert.Score           | Parse messages with code value: Public                                  |
+| Info.Category         | Parse messages with code value: Met                                     |
+| Info.Event            | Type of warning, compare to fixed list of types to map correct icon etc. Event types defined in here: https://alerts.fmi.fi/cap/profile/current/#event |
+| Info.Urgency          | Parse messages with code value: Immediate, Expected, Future             |
+| Info.Severity         | Ignore message with code value: Unknown                                 |
+| Resource.ResourceDesc | Accept only text. Possibly field can be ignored...                      |
+| Resource.MimeType     | Accept only plain? Possibly field can be ignored...                     |
+| Area.Polygon/Circle   | Ignore messages without polygon or circle.                              |
+
+List of Info.Event texts:
+
+| Text  | Value |
+|-------|-------|
+| TODO: | TODO: |
+
+
+### CAP -fields on UI
+#### Alert
+| Parameter      | Description    |
+|----------------|----------------|
+| Message ID     | Not visualized |
+| Sender ID      | Not visualized |
+| Sent Date/Time | Not visualized |
+| Message status | Not visualized |
+| Message type   | Not visualized |
+| Scope          | Not visualized |
+
+TODO: image
+
+#### Info
+| Parameter      | Description     | Optional CAP field |
+|----------------|-----------------|--------------------|
+| Event Category | Not visualized  | No                 |
+| Event Type     | Not visualized  | No                 |
+| Urgency        | Not visualized  | No                 |
+| Severity       | See image below | No                 |
+| Certainty      | Not visualized  | No                 |
+| Description    | See image below | Yes                |
+| Effective      | See image below | Yes                |
+| Expires        | See image below | Yes                |
+
+TODO: image
+
+#### Resource
+| Parameter   | Description     |
+|-------------|-----------------|
+| Description | Not visualized  |
+| MimeType    | Not visualized  |
+
+#### Area
+| Parameter        | Description       | Optional CAP field |
+|------------------|-------------------|--------------------|
+| Area description | Not visualized    | No                 |
+| Area polygon     | Visualized on map | Yes                |
+| Area circle      | Visualized on map | Yes                |
+
 ## Configuration options
 | Parameter | Value type |  Mandatory | Description |
 | --- | --- | --- | --- |
@@ -159,72 +225,6 @@ This table describes warning icon legends -configuration.
 | value | String | true | Severity description in given ISO code |
 
 This table describes title-parameter used in Datasource warnings icon legends.
-
-## Parsing CAP-data and viewing it on UI
-### Parsing
-Parse all mandatory and some optional fields from CAP-messages.
-
-Other parsing rules:
-
-| Parameter             | Action                                                                  |
-|-----------------------|-------------------------------------------------------------------------|
-| Alert.Status          | Parse messages with code value: Actual                                  |
-| Alert.MsgType         | Ignore message with code value: Ack, Error                              |
-| Alert.Score           | Parse messages with code value: Public                                  |
-| Info.Category         | Parse messages with code value: Met                                     |
-| Info.Event            | Type of warning, compare to fixed list of types to map correct icon etc. Event types defined in here: https://alerts.fmi.fi/cap/profile/current/#event |
-| Info.Urgency          | Parse messages with code value: Immediate, Expected, Future             |
-| Info.Severity         | Ignore message with code value: Unknown                                 |
-| Resource.ResourceDesc | Accept only text. Possibly field can be ignored...                      |
-| Resource.MimeType     | Accept only plain? Possibly field can be ignored...                     |
-| Area.Polygon/Circle   | Ignore messages without polygon or circle.                              |
-
-List of Info.Event texts:
-
-| Text  | Value |
-|-------|-------|
-| TODO: | TODO: |
-
-
-### CAP -fields on UI
-#### Alert
-| Parameter      | Description    |
-|----------------|----------------|
-| Message ID     | Not visualized |
-| Sender ID      | Not visualized |
-| Sent Date/Time | Not visualized |
-| Message status | Not visualized |
-| Message type   | Not visualized |
-| Scope          | Not visualized |
-
-TODO: image
-
-#### Info
-| Parameter      | Description     | Optional CAP field |
-|----------------|-----------------|--------------------|
-| Event Category | Not visualized  | No                 |
-| Event Type     | Not visualized  | No                 |
-| Urgency        | Not visualized  | No                 |
-| Severity       | See image below | No                 |
-| Certainty      | Not visualized  | No                 |
-| Description    | See image below | Yes                |
-| Effective      | See image below | Yes                |
-| Expires        | See image below | Yes                |
-
-TODO: image
-
-#### Resource
-| Parameter   | Description     |
-|-------------|-----------------|
-| Description | Not visualized  |
-| MimeType    | Not visualized  |
-
-#### Area
-| Parameter        | Description       | Optional CAP field |
-|------------------|-------------------|--------------------|
-| Area description | Not visualized    | No                 |
-| Area polygon     | Visualized on map | Yes                |
-| Area circle      | Visualized on map | Yes                |
 
 ## Links
 - CAP format definition: http://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html
