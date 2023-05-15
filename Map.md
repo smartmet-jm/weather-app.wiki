@@ -2,4 +2,4 @@
 
 ## User interface
 UI has the following differences:
-* there is only one map layer
+* there is only one map layer (rainfall -layer and it uses different colors than similar FMI-layers)
