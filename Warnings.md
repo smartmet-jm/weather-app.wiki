@@ -1,3 +1,5 @@
+> This page describes Warnings-view functionality and configuration.
+
 Warnings -view visualizes warnings on a map. Warnings are parsed from CAP-format aka Common Alerting Protocol.
 
 ## User interface
