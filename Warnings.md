@@ -1,40 +1,37 @@
-> This page describes Warnings-view functionality and configuration.
-
 Warnings -view visualizes warnings on a map. Warnings are parsed from CAP-format aka Common Alerting Protocol.
 
-## User interface
 UI shows warnings in two sections: map view and text listing.
 
-### General components
-#### Warning datasource selectors
+## General components
+### Warning datasource selectors
 On the top of the map view there are controls for selecting which warning datasources are shown on map and text list. Datasources are defined in configuration 
 file. Each selector can have multiple datasources. First on the left is for selected location and it's mandatory. Rest of the selectors are in custom order.
 
-#### Last updated
+### Last updated
 The date when warnings were last updated is shown.
 
-#### Show legend
+### Show legend
 Information button opens legend panel.
 
-### Map view
+## Map view
 Map view shows parsed warning objects on map. Background map is using native map libraries. If user is located to a certain 
 location by locate -function or by searching a location, that location is shown on the map.
 
-#### Date selectors
+### Date selectors
 User can select which date's warnings are shown from the day selector. Each day selector show date of week in short format, date in localized format
 which is selected in app settings. There is also a bar in the day selector which shows worst case warning coloring for each 6 hour timestep during that day.
 Changing date will show selected date's warnings in map view. Number of dates is can be 1-n. Date selector panel is scrollable if there is more dates that 
 can fit on the screen.
 
-#### Own location
+### Own location
 Own location marker is positioned in two different ways. If user presses locate -button from top left corner - position marker to where user is located to. 
 If user searches or selects a location from list - position marker to that location. So marker positioning works the same as in main Map -view.
 
-#### Warning type filters
+### Warning type filters
 There are selectors for each warning type so user can select which type of warnings are shown on the map. Warning selectors are shown in single left aligned 
 line which is scrollable in case all selectors don't fit on screen. Selectors are ordered primarily in severity order (highest severity on left) and alphabetical order as secondary order.
 
-### Text list
+## Text list
 Text list shows warnings for selected datasource for the next X days (number of days is defined in configuration). Warnings are show in categories where 
 worst case warning is on the top. Otherwise warnings are in alphabetical order starting from A.
 
@@ -43,13 +40,13 @@ it shows when warnings of that category are valid. Warning category name and val
 warnings which are valid in visualized period (in the picture it's 5 days). Warnings are listed in chronological order starting from earliest warning. More 
 information (description etc) is shown for each warning.
 
-### Legend
+## Legend
 Legend panel opens from info-button and slides open from bottom of the screen. Panel lists all possible warning colors with descriptions. Possible examples 
 are configured in configuration. Only icons of warnings which are included in the CAP-message are listed. Warning icon description listings show icon and 
 its localized description and these listings are configured in configuration file.
 
-## Parsing CAP-data and viewing it on UI
-### Parsing
+# Parsing CAP-data and viewing it on UI
+## Parsing
 Parse all mandatory and some optional fields from CAP-messages.
 
 Other parsing rules:
@@ -74,8 +71,8 @@ List of Info.Event texts:
 | TODO: | TODO: |
 
 
-### CAP -fields on UI
-#### Alert
+## CAP -fields on UI
+### Alert
 | Parameter      | Description    |
 |----------------|----------------|
 | Message ID     | Not visualized |
@@ -87,7 +84,7 @@ List of Info.Event texts:
 
 TODO: image
 
-#### Info
+### Info
 | Parameter      | Description     | Optional CAP field |
 |----------------|-----------------|--------------------|
 | Event Category | Not visualized  | No                 |
@@ -101,20 +98,20 @@ TODO: image
 
 TODO: image
 
-#### Resource
+### Resource
 | Parameter   | Description     |
 |-------------|-----------------|
 | Description | Not visualized  |
 | MimeType    | Not visualized  |
 
-#### Area
+### Area
 | Parameter        | Description       | Optional CAP field |
 |------------------|-------------------|--------------------|
 | Area description | Not visualized    | No                 |
 | Area polygon     | Visualized on map | Yes                |
 | Area circle      | Visualized on map | Yes                |
 
-## Configuration options
+# Configuration options
 | Parameter | Value type |  Mandatory | Description |
 | --- | --- | --- | --- |
 | number_of_days | integer | false | How many days are taken into account when visualizing warnings. Default: 5. |
@@ -126,7 +123,7 @@ TODO: image
 
 This table describes configuration's first level.
 
-### Datasources
+## Datasources
 | Parameter | Value type | Default value | Mandatory | Description                                                                            |
 | --- | --- | -- | --- |----------------------------------------------------------------------------------------|
 | id | integer | 0 | true | Define datasource ID which can be used when referring to a datasource. Must be unique. |
@@ -137,7 +134,7 @@ This table describes datasources -parameter in base configuration.
 
 CAP datasource url options: TODO
 
-### Selectors
+## Selectors
 | Parameter | Value type | Mandatory | Description |
 | --- | --- | --- | --- |
 | show_selector | boolean | false | Show selector for own location. Default: false. |
@@ -148,7 +145,7 @@ CAP datasource url options: TODO
 
 This table describes selectors -parameter in base configuration.
 
-#### Name
+### Name
 | Parameter | Value type | Mandatory | Description |
 | --- | --- | --- | --- |
 | lang | String | true | Language ISO code |
@@ -156,10 +153,10 @@ This table describes selectors -parameter in base configuration.
 
 This table describes name-parameter used in Selectors.
 
-#### Zoom settings
+### Zoom settings
 TODO
 
-### Legend panel
+## Legend panel
 | Parameter | Value type | Mandatory | Description |
 | --- | --- | --- | --- |
 | warning_severities | Array (see below) | true | Lists all possible severities in localized format |
@@ -168,7 +165,7 @@ TODO
 
 This table describes Legend panel config's first level.
 
-#### Warning severities
+### Warning severities
 | Parameter | Value type | Mandatory | Unique | Description |
 | --- | --- | --- | --- | --- |
 | severity_level | integer | true | true | Severity level index for example. Not visible in UI. |
@@ -177,7 +174,7 @@ This table describes Legend panel config's first level.
 
 This table describes warning_severities -parameter used in Legend panel.
 
-##### Name
+#### Name
 | Parameter | Value type | Mandatory | Description |
 | --- | --- | --- | --- |
 | lang | String | true | Language ISO code |
@@ -185,7 +182,7 @@ This table describes warning_severities -parameter used in Legend panel.
 
 This table describes name-parameter used in warning severities.
 
-#### Warning severities example
+### Warning severities example
 | Parameter | Value type | Mandatory | Description |
 | --- | --- | --- | --- |
 | example_index | integer | true | Index of example |
@@ -193,7 +190,7 @@ This table describes name-parameter used in warning severities.
 
 This table describes warning_severities_example -parameter used in Legend panel.
 
-##### Example description
+#### Example description
 | Parameter | Value type | Mandatory | Description |
 | --- | --- | --- | --- |
 | severities | Array (length 4, see below) | true | List of severity levels for each 6 hour period. |
@@ -201,14 +198,14 @@ This table describes warning_severities_example -parameter used in Legend panel.
 
 This table describes example description -parameter used in Warning severities example
 
-###### Severities
+##### Severities
 | Parameter | Value type | Mandatory | Description |
 | --- | --- | --- | --- |
 | level | Integer | true | One of the severity levels described in Warning severities. |
 
 This table describes severities -parameter used in Example.
 
-#### Warning icon legends
+### Warning icon legends
 Each warning icon needs to be listed so warning icon is shown with first warning level color above no warnings -level. There also  needs to be a short 
 description of the warning. "No active warnings" -text is shown if there are no warnings listed. If datasources use different icons, define icon listing for 
 each datasource with different icons.
@@ -220,7 +217,7 @@ each datasource with different icons.
 
 This table describes warning icon legends -configuration.
 
-##### Title
+#### Title
 | Parameter | Value type | Mandatory | Description |
 | --- | --- | --- | --- |
 | lang | String | true | Language ISO code |
@@ -228,5 +225,5 @@ This table describes warning icon legends -configuration.
 
 This table describes title-parameter used in Datasource warnings icon legends.
 
-## Links
+# Links
 - CAP format definition: http://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html
