@@ -1,4 +1,6 @@
-> This page describes Other -view functionality and configuration differences to FMI version
+## Other -page
+- Jamaican Coat of Arms and Meteorological Service Jamaica is added
+- Page content is inside scrollbars
 
 ## Settings -menu
 - There is no language selection since English the only language option
