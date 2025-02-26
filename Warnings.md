@@ -17,6 +17,8 @@ Information button opens legend panel.
 Map view shows parsed warning objects on map. Background map is using native map libraries. If user is located to a certain 
 location by locate -function or by searching a location, that location is shown on the map.
 
+![IMG_0058](https://github.com/user-attachments/assets/4df3e37c-bc17-44b1-8bf5-b7098a154527)
+
 ### Date selectors
 User can select which date's warnings are shown from the day selector. Each day selector show date of week in short format, date in localized format
 which is selected in app settings. There is also a bar in the day selector which shows worst case warning coloring for each 6 hour timestep during that day.
@@ -39,6 +41,9 @@ Each warning category is an accordion which can be opened of closed. While close
 it shows when warnings of that category are valid. Warning category name and validity is also in text format. When category accordion is open, it lists all 
 warnings which are valid in visualized period (in the picture it's 5 days). Warnings are listed in chronological order starting from earliest warning. More 
 information (description etc) is shown for each warning.
+
+![IMG_0059](https://github.com/user-attachments/assets/fa54c994-bff4-4ac7-bb5d-891f68f4a77c)
+![IMG_0060](https://github.com/user-attachments/assets/4e1ebea3-3f23-405e-99a4-9cf1a27a4092)
 
 ## Legend
 Legend panel opens from info-button and slides open from bottom of the screen. Panel lists all possible warning colors with descriptions. Possible examples 
